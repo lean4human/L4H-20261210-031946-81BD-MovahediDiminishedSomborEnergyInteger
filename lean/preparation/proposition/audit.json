@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is included. The edgeless graph, disconnected graphs, and all simple connected graphs of positive order are permitted.",
+      "clause": "graph-domain",
+      "conclusion": "Every graph of the stated kind is subject to the target nonintegrality assertion, including graphs with isolated vertices.",
+      "definitions": "A finite vertex set enumerated as v_1 through v_n is represented up to relabeling by Fin n, whose indices start at zero.",
+      "dependencies": "Mathlib’s finite simple graph API supplies SimpleGraph, adjacency, and degrees. Relabeling a finite graph permutes the matrix rows and columns together.",
+      "hypotheses": "The order bound is the manuscript’s n ≥ 1. SimpleGraph enforces looplessness and symmetric adjacency. DecidableRel provides each adjacency test on the finite domain.",
+      "nonvacuity": "Fin 1 is inhabited and the graph with the empty adjacency relation exists on it and admits decidable adjacency.",
+      "quantifiers": "The positive natural order is universally quantified, followed by every simple graph on Fin n at that order.",
+      "scope_and_credit": "The finite simple graph conventions come from Movahedi’s Section 1. Positive order follows the source’s order-n setup and the frozen graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All nonedges have entry zero. This includes diagonal entries and pairs touching an isolated vertex, where the ratio is unneeded.",
+      "clause": "matrix-entries",
+      "conclusion": "The two branches give the manuscript’s weighted adjacency matrix. Symmetry follows from undirected adjacency and the symmetry of the weight in the endpoints.",
+      "definitions": "In the edge branch the real square root applies to the full sum of squared endpoint degrees, and the denominator is the sum of their real casts.",
+      "dependencies": "The entry relies on SimpleGraph.Adj, G.degree, real casts, and Real.sqrt. The following energy definition uses the entry symmetry to establish a Hermitian matrix.",
+      "hypotheses": "The ratio applies exactly when G.Adj i j holds. Each endpoint has an adjacent vertex in that case, so both degrees are positive.",
+      "nonvacuity": "An adjacent pair in a two-vertex graph realizes the weighted branch, and an edgeless graph realizes the zero branch for every pair.",
+      "quantifiers": "The matrix definition assigns an entry to every ordered pair of vertices i and j in Fin n, including entries on the diagonal.",
+      "scope_and_credit": "The matrix is the diminished Sombor matrix introduced in Movahedi’s Section 1 on page 2, with its adjacency fraction and nonedge zero preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero. In a positive-order edgeless graph the matrix is zero and the entire eigenvalue family is zero.",
+      "clause": "energy-definition",
+      "conclusion": "The real scalar returned by diminishedSomborEnergy equals the absolute-value sum of all eigenvalues of the manuscript’s weighted matrix.",
+      "definitions": "The real symmetric matrix is Hermitian. The Mathlib eigenvalue family provides its real eigenvalues, and each contributes its absolute value.",
+      "dependencies": "Mathlib.Analysis.Matrix.Spectrum provides the Hermitian eigenvalue function, whose entries are combined with real absolute value and the finite sum.",
+      "hypotheses": "The proof of symmetry follows from G.adj_comm and commutativity of addition. The graph needs only the stated finite simple graph data and decidable adjacency.",
+      "nonvacuity": "The index set has n elements, and the order-one edgeless graph gives a concrete instance with one zero eigenvalue.",
+      "quantifiers": "For each graph the energy sum ranges over the full Fin n eigenvalue index type. Repeated eigenvalues contribute at every matching index.",
+      "scope_and_credit": "This is Movahedi’s page 2 energy definition. The ordering used on that page does not affect a sum over the eigenvalue multiset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex edgeless graph satisfies the target order restriction. Page 16, Theorem 4.2 gives energy zero because both bounds have empty edge sums.",
+      "clause": "universal-nonintegrality",
+      "conclusion": "The asserted direction is nonintegrality. The proof submission uses a counterexample to establish the negation of that full universal assertion.",
+      "definitions": "Membership of the real energy in the integers is represented by equality to a real coercion of an integer z.",
+      "dependencies": "The assertion depends on the two frozen graph-energy definitions. The separate disproof cites TrureTuring’s result of type ¬ claim at the pinned commit.",
+      "hypotheses": "The order and graph hypotheses are the same as for the frozen matrix and energy. Theorem 4.2 also explicitly allows graphs without edges.",
+      "nonvacuity": "The hypothesis 1 ≤ n holds at n = 1 and the bottom simple graph is admissible. Its energy equals the real coercion of the integer zero.",
+      "quantifiers": "For every positive order and each graph of that order, the target negates the existence of an integer z with the given real equality.",
+      "scope_and_credit": "Movahedi posed the conjecture and proved the same-version bounds implying the edgeless counterexample. TrureTuring supplied the fixed formal refutation of the full claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e54f0d195b28de540c92ddae6af3c454684d410948cd55e3e0344c91ecc59ff9",
+  "repository": "lean4human/L4H-20261210-031946-81BD-MovahediDiminishedSomborEnergyInteger",
+  "reviewer_operation": "site-review-pe3Jhc4kKas0Nsb_oU3sSHLE13AeQI0ejmpl8urA-rQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s graph conventions, edge and nonedge entries, energy definition and universal nonintegrality exhaust Conjecture 5.1 on page 19 together with the definitions on pages 1–2. Each obligation has a verbatim README excerpt and a verbatim frozen Lean fragment. The assumptions about disconnected, edgeless and positive-order graphs are preserved. Theorem 4.2 supplies the published consequence for the separate disproof and does not add graph hypotheses to the conjecture.",
+  "source_digest": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab",
+  "target_id": "proposition"
+}

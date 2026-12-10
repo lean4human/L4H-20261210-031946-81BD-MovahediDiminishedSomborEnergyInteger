@@ -24,6 +24,30 @@
           "value": "该猜想考察以端点度数比值加权的实对称矩阵，其特征值绝对值之和能否为整数。无边图给出了原命题所述范围内的答案。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph may have isolated vertices or no edges. The nonedge branch assigns zero, including on the diagonal, and the edge denominator is positive. The single-vertex edgeless graph lies in the domain and has integer energy zero.",
+        "correspondence": {
+          "conclusion": "Conjecture 5.1 asserts that each graph in that domain has diminished Sombor energy outside the integers. The target excludes equality of the real energy with the real cast of every integer.",
+          "correspondence": "The frozen Target implements the piecewise matrix, proves real symmetry in its energy definition, sums the full Hermitian eigenvalue family, and places the integer existential under negation inside the universal graph quantifiers.",
+          "definitions": "Section 1 on pages 1–2 defines vertex degrees, the matrix with adjacency entry sqrt(d_i^2+d_j^2)/(d_i+d_j) and zero otherwise, and the sum of absolute eigenvalues counted with multiplicity.",
+          "hypotheses": "The frozen manuscript and target use finite simple undirected graphs of positive order and allow disconnected and edgeless graphs. Positive degrees on an edge follow from adjacency.",
+          "reviewer": "site-review-pe3Jhc4kKas0Nsb_oU3sSHLE13AeQI0ejmpl8urA-rQ",
+          "scope": "The frozen proposition is the full literal Conjecture 5.1 on its stated positive-order domain. Theorem 4.2 on page 16 already yields energy zero for edgeless graphs. The two future-work prompts in Section 5 and the edge-bearing restriction recorded in the archive are distinct tasks.",
+          "source_statement": "Fateme Movahedi states Conjecture 5.1 in Section 5 on printed and PDF page 19 of arXiv:2508.06531v1: “There does not exist a graph whose diminished Sombor energy is an integer value.”"
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Spectrum and Mathlib.Combinatorics.SimpleGraph.Finite. Graph adjacency and degrees, real square root, and the Hermitian eigenvalue API supply its definitions. The TrureTuring dependency is confined to the separate proof submission.",
+        "domains": "The order is a natural number with 1 ≤ n, the vertex set is indexed by Fin n, adjacency is simple and symmetric, degrees are cast from natural numbers into the reals for matrix entries, and the integer witness is cast into the reals.",
+        "evidence": {
+          "audit_sha256": "e2988ada67020a64d4898c1bedbe76c1cac511a8adfd5e8796704f713a3769e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e54f0d195b28de540c92ddae6af3c454684d410948cd55e3e0344c91ecc59ff9"
+        },
+        "nonvacuity": "Positive orders have inhabited graph types. Taking the singleton edgeless graph satisfies the order and graph requirements and realizes the integer witness in the negation of the conjecture.",
+        "preparer": "site-publication-c094a73ed48bf15f3487d6986f8e18be674bb194",
+        "reviewer": "site-review-pe3Jhc4kKas0Nsb_oU3sSHLE13AeQI0ejmpl8urA-rQ",
+        "source_sha256": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab",
+        "target_digest": "0172559577a32f13e9394da0d2b87ee2cf0fccbfcfce75b6474497de54efef9d"
+      },
       "source": {
         "authors": [
           "Fateme Movahedi"
@@ -34,7 +58,7 @@
         "revision": "c094a73ed48bf15f3487d6986f8e18be674bb194",
         "sha256": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0172559577a32f13e9394da0d2b87ee2cf0fccbfcfce75b6474497de54efef9d"
     }
   }
