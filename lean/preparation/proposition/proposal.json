@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph with vertex set $V=\\{v_1,\\ldots,v_n\\}$ and $n\\ge 1$. Write $d_i$ for the degree of $v_i$. The diminished Sombor matrix is the real symmetric matrix given by",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(M_{\\mathrm{DS}}(G))_{ij} =\n\\begin{cases}\n\\dfrac{\\sqrt{d_i^2+d_j^2}}{d_i+d_j} & \\text{if } v_i v_j\\in E,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "matrix-entries",
+      "lean_fragment": "noncomputable def MovahediConjecture51.diminishedSomborMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then\n    Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2) /\n      ((G.degree i : ℝ) + (G.degree j : ℝ))\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1,\\ldots,\\lambda_n$ be its eigenvalues, counted with multiplicity, and let $E_{\\mathrm{DSO}}(G)=\\sum_{i=1}^n|\\lambda_i|$ be its diminished Sombor energy. Conjecture 5.1 asserts that for every such graph $G$, $E_{\\mathrm{DSO}}(G)\\notin\\mathbb{Z}$.",
+      "id": "energy-definition",
+      "lean_fragment": "noncomputable def MovahediConjecture51.diminishedSomborEnergy {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ := by\n  have h : (MovahediConjecture51.diminishedSomborMatrix G).IsHermitian := by\n    rw [Matrix.isHermitian_iff_isSymm]\n    ext i j\n    simp only [Matrix.transpose_apply, MovahediConjecture51.diminishedSomborMatrix, G.adj_comm, add_comm]\n  exact ∑ i, |h.eigenvalues i|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1,\\ldots,\\lambda_n$ be its eigenvalues, counted with multiplicity, and let $E_{\\mathrm{DSO}}(G)=\\sum_{i=1}^n|\\lambda_i|$ be its diminished Sombor energy. Conjecture 5.1 asserts that for every such graph $G$, $E_{\\mathrm{DSO}}(G)\\notin\\mathbb{Z}$.",
+      "id": "universal-nonintegrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    ¬ ∃ z : ℤ, MovahediConjecture51.diminishedSomborEnergy G = (z : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c094a73ed48bf15f3487d6986f8e18be674bb194",
+  "reading": {
+    "en": {
+      "contribution": "The target states the universal nonintegrality conjecture for positive-order finite simple graphs. The fixed TrureTuring declaration refutes it with the one-vertex edgeless graph, whose energy is the integer zero.",
+      "credit": "Fateme Movahedi posed Conjecture 5.1 on page 19 of arXiv:2508.06531v1 and proved the energy bounds in Theorem 4.2 on page 16. TrureTuring formalized the refutation in DiminishedSomborEnergyRefutation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The conjecture asks whether the sum of the absolute eigenvalues of the degree-weighted diminished Sombor matrix can ever be an integer.",
+      "statement": "Let $G=(V,E)$ be a finite simple graph with vertex set $V=\\{v_1,\\ldots,v_n\\}$ and $n\\ge 1$. Write $d_i$ for the degree of $v_i$. The diminished Sombor matrix is the real symmetric matrix given by\n\n$$\n(M_{\\mathrm{DS}}(G))_{ij} =\n\\begin{cases}\n\\dfrac{\\sqrt{d_i^2+d_j^2}}{d_i+d_j} & \\text{if } v_i v_j\\in E,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\nLet $\\lambda_1,\\ldots,\\lambda_n$ be its eigenvalues, counted with multiplicity, and let $E_{\\mathrm{DSO}}(G)=\\sum_{i=1}^n|\\lambda_i|$ be its diminished Sombor energy. Conjecture 5.1 asserts that for every such graph $G$, $E_{\\mathrm{DSO}}(G)\\notin\\mathbb{Z}$.",
+      "title": "Nonintegrality of diminished Sombor energy (Movahedi, Conjecture 5.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标表达正阶有限简单图上的全称非整数性猜想。TrureTuring 的固定声明以能量为整数零的单顶点无边图否证该猜想。",
+      "credit": "Fateme Movahedi 在 arXiv:2508.06531v1 第 19 页提出猜想 5.1，并在第 16 页证明定理 4.2 的能量界。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 DiminishedSomborEnergyRefutation.result 给出形式化否证。",
+      "motivation": "该猜想考察按端点度数加权得到的减弱 Sombor 矩阵的全部特征值绝对值之和能否为整数。",
+      "statement": "设 $G=(V,E)$ 为有限简单图，顶点集为 $V=\\{v_1,\\ldots,v_n\\}$，其中 $n\\ge 1$。记 $v_i$ 的度数为 $d_i$。减弱 Sombor 矩阵是如下实对称矩阵。\n\n$$\n(M_{\\mathrm{DS}}(G))_{ij} =\n\\begin{cases}\n\\dfrac{\\sqrt{d_i^2+d_j^2}}{d_i+d_j} & \\text{若 } v_i v_j\\in E,\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n\n设 $\\lambda_1,\\ldots,\\lambda_n$ 为该矩阵按重数计的特征值，称 $E_{\\mathrm{DSO}}(G)=\\sum_{i=1}^n|\\lambda_i|$ 为 $G$ 的减弱 Sombor 能量。猜想 5.1 断言，每个这样的图 $G$ 都满足 $E_{\\mathrm{DSO}}(G)\\notin\\mathbb{Z}$。",
+      "title": "减弱 Sombor 能量的非整数性（Movahedi 猜想 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031946-81BD-MovahediDiminishedSomborEnergyInteger",
+  "review_scope": {
+    "boundary_cases": "The graph may have isolated vertices or no edges. The nonedge branch assigns zero, including on the diagonal, and the edge denominator is positive. The single-vertex edgeless graph lies in the domain and has integer energy zero.",
+    "correspondence": {
+      "conclusion": "Conjecture 5.1 asserts that each graph in that domain has diminished Sombor energy outside the integers. The target excludes equality of the real energy with the real cast of every integer.",
+      "correspondence": "The frozen Target implements the piecewise matrix, proves real symmetry in its energy definition, sums the full Hermitian eigenvalue family, and places the integer existential under negation inside the universal graph quantifiers.",
+      "definitions": "Section 1 on pages 1–2 defines vertex degrees, the matrix with adjacency entry sqrt(d_i^2+d_j^2)/(d_i+d_j) and zero otherwise, and the sum of absolute eigenvalues counted with multiplicity.",
+      "hypotheses": "The frozen manuscript and target use finite simple undirected graphs of positive order and allow disconnected and edgeless graphs. Positive degrees on an edge follow from adjacency.",
+      "reviewer": "site-review-pe3Jhc4kKas0Nsb_oU3sSHLE13AeQI0ejmpl8urA-rQ",
+      "scope": "The frozen proposition is the full literal Conjecture 5.1 on its stated positive-order domain. Theorem 4.2 on page 16 already yields energy zero for edgeless graphs. The two future-work prompts in Section 5 and the edge-bearing restriction recorded in the archive are distinct tasks.",
+      "source_statement": "Fateme Movahedi states Conjecture 5.1 in Section 5 on printed and PDF page 19 of arXiv:2508.06531v1: “There does not exist a graph whose diminished Sombor energy is an integer value.”"
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Spectrum and Mathlib.Combinatorics.SimpleGraph.Finite. Graph adjacency and degrees, real square root, and the Hermitian eigenvalue API supply its definitions. The TrureTuring dependency is confined to the separate proof submission.",
+    "domains": "The order is a natural number with 1 ≤ n, the vertex set is indexed by Fin n, adjacency is simple and symmetric, degrees are cast from natural numbers into the reals for matrix entries, and the integer witness is cast into the reals.",
+    "nonvacuity": "Positive orders have inhabited graph types. Taking the singleton edgeless graph satisfies the order and graph requirements and realizes the integer witness in the negation of the conjecture.",
+    "preparer": "site-publication-c094a73ed48bf15f3487d6986f8e18be674bb194",
+    "reviewer": "site-review-pe3Jhc4kKas0Nsb_oU3sSHLE13AeQI0ejmpl8urA-rQ",
+    "source_sha256": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab",
+    "target_digest": "0172559577a32f13e9394da0d2b87ee2cf0fccbfcfce75b6474497de54efef9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fateme Movahedi"
+    ],
+    "locator": "Section 5 (Conclusion), Conjecture 5.1, printed and PDF p. 19. “There does not exist a graph whose diminished Sombor energy is an integer value.” The graph conventions and definitions are in Section 1, pp. 1–2. Theorem 4.2 on p. 16 supplies an edgeless counterexample.",
+    "path": "README.md",
+    "prior_credit": "Movahedi posed the conjecture and proved the bounds in Theorem 4.2 of the same preprint. For the one-vertex edgeless graph, both sums over edges in those bounds are empty, so the energy is zero. The cited TrureTuring declaration formally refutes the conjecture using this graph and the zero matrix.",
+    "revision": "c094a73ed48bf15f3487d6986f8e18be674bb194",
+    "sha256": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab"
+  },
+  "source_digest": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab",
+  "sources": {
+    "README.md": {
+      "sha256": "24ea5e98b5ddff1f2f1f771677b70d18c68ef6b99ce07145c5e465dd4784c6ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\nnoncomputable def MovahediConjecture51.diminishedSomborMatrix {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then\n    Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2) /\n      ((G.degree i : ℝ) + (G.degree j : ℝ))\n    else 0\n\nnoncomputable def MovahediConjecture51.diminishedSomborEnergy {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ := by\n  have h : (MovahediConjecture51.diminishedSomborMatrix G).IsHermitian := by\n    rw [Matrix.isHermitian_iff_isSymm]\n    ext i j\n    simp only [Matrix.transpose_apply, MovahediConjecture51.diminishedSomborMatrix, G.adj_comm, add_comm]\n  exact ∑ i, |h.eigenvalues i|\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    ¬ ∃ z : ℤ, MovahediConjecture51.diminishedSomborEnergy G = (z : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "0172559577a32f13e9394da0d2b87ee2cf0fccbfcfce75b6474497de54efef9d"
+  },
+  "target_id": "proposition"
+}
